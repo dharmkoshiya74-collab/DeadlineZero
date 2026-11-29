@@ -1,12 +1,15 @@
-﻿# DeadlineZero
+# DeadlineZero — Academic Mission Control
 
 ### Your Academic Operating System
 
 DeadlineZero helps students turn academic deadlines into achievable study plans. It combines intelligent study scheduling, progress tracking, and an AI academic assistant.
 
 **Team:** Team Vortex  
-**Hackathon:** WeMakeDevs Toggle Wars — Track 01: Test Something Real  
+**Hackathon:** WeMakeDevs Toggle Wars 2026 — Track 01: Test Something Real  
 **Project:** DeadlineZero
+
+**Live application:** https://deadline-zero-eta.vercel.app/  
+**Demo video:** https://youtu.be/VJzH7Zk_JsA
 
 ---
 
@@ -31,23 +34,56 @@ DeadlineZero provides an academic planning workspace that helps students organiz
 
 ## Our Flagsmith Experiment
 
-We are testing the hypothesis:
+### Hypothesis
 
 > Does an intelligent study-planning experience increase successful study-plan creation compared with a traditional planning experience?
+
+### Experiment configuration
 
 | Experiment setting | Configuration |
 |---|---|
 | Experiment | DeadlineZero Study Planner A/B v2 |
 | Feature flag | `study_planner_experience_v2` |
-| Control | `traditional_planner` |
-| Treatment | `smart_planner` |
-| Primary metric | `study_plan_created` |
-| Metric type | Occurrence |
-| Optimization | Higher is better |
+| Control | Traditional Planner |
+| Treatment | Smart Planner (`smart_planner`) |
+| Primary metric | Study Plan Creation |
+| Primary event | `study_plan_created` |
+| Secondary event | `study_session_completed` |
+| Traffic allocation | 50% Control / 50% Smart Planner |
 
-Flagsmith assigns eligible users to the experiment variations. The application records experiment exposure and study-plan creation events.
+Flagsmith assigns eligible identities to experiment variations. The application evaluates the feature flag and records experiment exposure and custom study events.
 
-We will report actual experiment results after collecting sufficient genuine participant data. We will not treat small samples as statistically conclusive.
+### Experiment results
+
+Our Flagsmith dashboard snapshot, dated **27 November 2026, 15:43 UTC**, showed:
+
+| Metric | Result |
+|---|---:|
+| Users enrolled | 1,316 |
+| Control exposures | 662 |
+| Smart Planner exposures | 654 |
+| Estimated lift for Smart Planner | +1.5% |
+| Probability Smart Planner is best | 61% |
+| 95% credible interval | -9.1% to +12.1% |
+
+### Interpretation
+
+Smart Planner was ahead in this dashboard snapshot, with a 61% probability of being the best-performing variation and an estimated lift of 1.5%.
+
+However, the 95% credible interval ranges from -9.1% to +12.1% and includes zero. Therefore, the result is promising but not conclusive. We do not claim that Smart Planner has definitively won.
+
+### Synthetic traffic disclosure
+
+We used synthetic identities and simulated events to test the Flagsmith experimentation workflow. This is permitted by the hackathon rules.
+
+A separate local simulation run processed 1,500 synthetic identities and reported:
+
+- 777 study-plan events queued.
+- 196 study-session events queued.
+- Zero identity errors.
+- Zero event-flush errors.
+
+This 1,500-identity simulation is separate from the 1,316-user Flagsmith dashboard snapshot. Synthetic participants do not represent real students, and these results should not be interpreted as evidence of real-world student behaviour.
 
 ## Technology Stack
 
@@ -56,7 +92,7 @@ We will report actual experiment results after collecting sufficient genuine par
 - TypeScript
 - Tailwind CSS
 - Supabase Authentication and Database
-- Flagsmith Feature Flags and Experimentation
+- Flagsmith Cloud — Feature Flags and Experimentation
 - Groq API for AI assistance
 
 ## Getting Started
@@ -72,8 +108,8 @@ We will report actual experiment results after collecting sufficient genuine par
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd deadlinezero
+git clone https://github.com/dharmkoshiya74-collab/DeadlineZero.git
+cd DeadlineZero
 ```
 
 ### 2. Install dependencies
@@ -84,9 +120,7 @@ npm install
 
 ### 3. Configure environment variables
 
-Copy `.env.example` to `.env.local` and add your own credentials.
-
-Required variables:
+Create a `.env.local` file in the project root and add your credentials:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=
@@ -126,31 +160,14 @@ deadlinezero/
 ├── public/
 ├── .env.example
 ├── .gitignore
-├── package.json
-└── README.md
+└── package.json
 ```
-
-*The project structure may evolve as development continues.*
-
-## Experiment Evaluation
-
-We will evaluate the two planner experiences using genuine participant activity.
-
-Primary metric:
-- Successful study-plan creation.
-
-Additional product metrics:
-- Study sessions completed.
-- Schedule adjustments.
-- Returning study-plan users.
-
-We will interpret results with sample size and statistical uncertainty in mind.
 
 ## Demo
 
-**Live application:** Add your deployed application URL here.
+**Live application:** https://deadline-zero-eta.vercel.app/
 
-**Demo video:** Add your final demonstration video URL here.
+**Demo video:** https://youtu.be/VJzH7Zk_JsA
 
 ## Team
 
@@ -162,4 +179,4 @@ Built for the WeMakeDevs Toggle Wars Hackathon, November 2026.
 
 ## Project Status
 
-DeadlineZero is an active hackathon project. Features and experiment results are subject to ongoing testing and improvement.
+DeadlineZero is an active hackathon project. Its experimentation workflow demonstrates how feature flags and custom events can help developers test competing product experiences and make evidence-informed product decisions.
